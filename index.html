@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
+<meta name="theme-color" content="#0c0709">
+<title>the archive of things that never disappeared</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#0c0709;color:#f4ecec;overflow:hidden;font:16px/1.5 "Trebuchet MS","Segoe UI",Tahoma,sans-serif;overscroll-behavior:none;touch-action:none}
+#c{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;display:block}
+.disp{font-family:Impact,Haettenschweiler,"Arial Narrow Bold",sans-serif;text-transform:uppercase;letter-spacing:.06em;font-weight:400}
+#title,#beats,#card,#end{position:fixed;inset:0;z-index:50;background:#000;display:flex;flex-direction:column;justify-content:safe center;padding:3vh 9vw;overflow-y:auto}
+#title h1{font:400 clamp(1.8rem,min(11vw,13vh),5rem)/.95 Impact,Haettenschweiler,sans-serif;text-transform:uppercase;margin:0 0 .8rem;text-shadow:3px 0 #ff2f6d,-3px 0 rgba(255,210,63,.5)}
+#title p{margin:.3rem 0;color:#a8979b;max-width:28rem}
+#title .btns{margin-top:1.6rem;display:flex;gap:10px;flex-wrap:wrap}
+.btn{font:400 1.05rem Impact,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:#ffd23f;color:#1a0f00;border:0;padding:12px 22px;min-height:48px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.alt{background:#3a2229;color:#f4ecec}
+#beats .k{font:400 1.05rem Impact,sans-serif;letter-spacing:.14em;color:#ff2f6d;text-transform:uppercase}
+#beats .t{font:1.25rem/1.6 "Trebuchet MS",sans-serif;max-width:30rem}
+#beats .t em{color:#ff7a9c;font-style:normal;font-weight:700}
+#beats .t .say{font:italic 1.2rem/1.5 Georgia,serif;border-left:3px solid #ff2f6d;padding-left:12px;display:block;margin:.5rem 0}
+#beats .t table{border-collapse:collapse;width:100%;font:.9rem/1.4 "Lucida Console",Consolas,monospace}
+#beats .t td{padding:6px 8px;border-bottom:1px solid #3a2229;vertical-align:top}#beats .t td:first-child{color:#a8979b;width:42%}
+#beats .go{margin-top:1.4rem;align-self:flex-start}
+#card{z-index:60;transition:opacity .7s;cursor:pointer}
+#card.out{opacity:0;pointer-events:none}
+#card::before,#card::after{content:"";position:absolute;left:0;right:0;height:11vh;background:#000}#card::before{top:0}#card::after{bottom:0}
+#card .n{font:400 1rem Impact,sans-serif;letter-spacing:.3em;color:#ff2f6d}
+#card .t{font:400 clamp(2.4rem,13vw,5rem)/.95 Impact,sans-serif;text-transform:uppercase;margin:.4rem 0 1rem;text-shadow:3px 0 #ff2f6d,-3px 0 rgba(255,210,63,.55)}
+#card .m{font:italic 1.05rem Georgia,serif;color:#a8979b}
+#hud{position:fixed;top:0;left:0;right:0;z-index:20;padding:max(8px,env(safe-area-inset-top)) 12px 6px;display:flex;justify-content:space-between;gap:8px;font:400 .85rem Impact,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:linear-gradient(rgba(12,7,9,.85),rgba(12,7,9,0));pointer-events:none}
+#hud .p{color:#ff2f6d}
+#obj{position:fixed;top:34px;left:10px;right:10px;z-index:20;pointer-events:none;font:600 .92rem/1.35 "Trebuchet MS",sans-serif;color:#f4ecec;text-shadow:0 1px 3px #000}
+#obj b{font:400 .85rem Impact,sans-serif;letter-spacing:.14em;color:#ffd23f;display:block}
+#bar{position:fixed;top:84px;right:10px;z-index:21;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+#bar button{font:400 .8rem Impact,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:rgba(12,7,9,.8);color:#ffd23f;border:1px solid #ffd23f;padding:6px 10px;min-height:36px;cursor:pointer}
+#toast{position:fixed;left:10px;right:80px;bottom:max(130px,calc(env(safe-area-inset-bottom) + 120px));z-index:25;background:rgba(12,7,9,.95);border:1px solid #ff2f6d;border-left-width:5px;padding:9px 12px;font:italic 1rem/1.4 Georgia,serif;max-width:30rem;transform:translateY(200%);transition:transform .3s}
+#toast.on{transform:none}#toast b{display:block;font:400 .75rem Impact,sans-serif;letter-spacing:.2em;color:#ff2f6d;font-style:normal}
+#use{position:fixed;left:50%;transform:translateX(-50%);bottom:max(26px,env(safe-area-inset-bottom));z-index:26;max-width:80vw}
+#use[hidden]{display:none}
+#stick{position:fixed;left:18px;bottom:max(24px,env(safe-area-inset-bottom));width:120px;height:120px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.06);z-index:22;display:none}
+#knob{position:absolute;left:36px;top:36px;width:48px;height:48px;border-radius:50%;background:rgba(255,47,109,.7)}
+@media (pointer:coarse){#stick{display:block}}
+#cross{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:rgba(255,255,255,.55);z-index:19;pointer-events:none}
+#fade{position:fixed;inset:0;background:#000;z-index:40;pointer-events:none;opacity:0;transition:opacity 1.6s}
+#ov{position:fixed;inset:0;z-index:70;background:#0c0709;display:flex;flex-direction:column}
+#ov[hidden],#note[hidden],#end[hidden],#title[hidden],#beats[hidden],#card[hidden]{display:none}
+#ovbar{display:flex;justify-content:space-between;align-items:center;padding:max(6px,env(safe-area-inset-top)) 10px 6px;background:#000;font:400 .9rem Impact,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#ffd23f}
+#ovbar button{font:inherit;background:#ff2f6d;color:#fff;border:0;padding:8px 14px;min-height:38px;cursor:pointer;letter-spacing:.1em}
+#frame{flex:1;border:0;width:100%;background:#0c0709;touch-action:auto}
+#note{position:fixed;inset:0;z-index:65;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;padding:20px}
+#note div{background:#ffd23f;color:#1a0f00;max-width:26rem;padding:20px 20px 16px;font:1.15rem/1.5 Georgia,serif;box-shadow:6px 6px 0 #ff2f6d;transform:rotate(-1deg)}
+#note b{display:block;font:400 .85rem Impact,sans-serif;letter-spacing:.14em;margin-bottom:6px}
+#note button{margin-top:12px;background:#1a0f00;color:#ffd23f;border:0;padding:8px 16px;font:400 .95rem Impact,sans-serif;letter-spacing:.1em;cursor:pointer;min-height:40px}
+#end{z-index:55;background:rgba(0,0,0,.72);justify-content:flex-end;padding-bottom:12vh}
+#end h2{font:400 clamp(2rem,10vw,3.6rem)/1 Impact,sans-serif;text-transform:uppercase;color:#ffd23f;text-shadow:3px 3px 0 #ff2f6d;margin:0 0 .6rem}
+#end p{max-width:30rem;font:italic 1.15rem/1.5 Georgia,serif}
+.sc{position:fixed;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.13) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.6) 100%)}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="3d archive"></canvas>
+<div class="sc"></div>
+
+<div id="title">
+  <h1>the archive of things that never disappeared</h1>
+  <p>a game for aishu. about 45 minutes. walk around, tap things, solve rooms.</p>
+  <p id="how">controls: move with the stick (left thumb), look by dragging (right thumb). on a computer: WASD to walk, mouse to look, E to use.</p>
+  <p id="nogl" hidden>your browser could not start 3d. the classic version works everywhere.</p>
+  <div class="btns"><button class="btn" id="start">begin</button><a class="btn alt" href="desk.html">play the classic version</a></div>
+</div>
+<div id="beats" hidden><div class="k" id="bk"></div><div class="t" id="bt"></div><button class="btn go" id="bgo">next</button></div>
+<div id="card" hidden><div class="n" id="cn"></div><div class="t" id="ct"></div><div class="m" id="cm"></div></div>
+<div id="fade"></div>
+<div id="hud"><span id="clk"></span><span id="rec"></span><span class="p" id="prg"></span></div>
+<div id="obj"><b>objective</b><span id="ot"></span></div>
+<div id="bar"><button id="bkeys" type="button">keys 0/6</button><button id="blk" type="button">lookouts 0/14</button><button id="bkeep" type="button">keepsakes</button></div>
+<div id="toast" aria-live="polite"><b>INTERCOM</b><span id="tt"></span></div>
+<div id="cross"></div>
+<div id="stick"><div id="knob"></div></div>
+<button class="btn" id="use" hidden type="button">use</button>
+<div id="note" hidden><div><b id="nk"></b><span id="nt"></span><br><button id="nx" type="button">ok</button></div></div>
+<div id="ov" hidden><div id="ovbar"><span id="ovt"></span><button id="ovx" type="button">close</button></div><iframe id="frame" title="puzzle" src="about:blank"></iframe></div>
+<div id="end" hidden><h2 id="eh"></h2><p id="ep"></p><button class="btn go" id="ex" type="button" style="align-self:flex-start;margin-top:14px">keep exploring</button></div>
+
+<script src="shared/answers.js"></script>
+<script src="shared/core.js"></script>
+<script src="world/world.min.js"></script>
+</body>
+</html>

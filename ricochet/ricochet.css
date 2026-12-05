@@ -1,0 +1,39 @@
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#0c0709;color:#f4ecec;font:16px/1.55 "Trebuchet MS","Segoe UI",Tahoma,sans-serif}
+.top{display:flex;align-items:baseline;gap:14px;max-width:34rem;margin:0 auto;padding:12px 16px 10px;border-bottom:1px solid #3a2229}
+.top h1{margin:0;font-size:1.1rem;flex:1}
+.back{color:#ff7a9c;font-size:.8rem;text-decoration:none;border-bottom:1px solid #3a2229}
+.lvl{color:#ffd23f;font:400 .85rem Impact,sans-serif;letter-spacing:.1em}
+main{max-width:34rem;margin:0 auto;padding:10px 16px 90px}
+.lv{font:400 1.1rem Impact,sans-serif;letter-spacing:.1em;color:#ffd23f;margin:1.2rem 0 .4rem;text-transform:uppercase}
+#board{width:100%;height:auto;background:#12090d;border:2px solid #3a2229;touch-action:manipulation;display:block}
+#board .g{stroke:#2a1a20;stroke-width:1}
+#board .w{fill:#2b1c22}
+#board .beam{fill:none;stroke:#ffd23f;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px #ff2f6d)}
+#board .mf{stroke:#7d6b70;stroke-width:5;stroke-linecap:round}
+#board .mr{stroke:#ff2f6d;stroke-width:6;stroke-linecap:round}
+#board .ring{fill:rgba(255,47,109,.12);stroke:#ff2f6d;stroke-width:1.5;stroke-dasharray:3 3}
+#board .hit{fill:transparent;cursor:pointer}
+#board .heart{fill:#3a2229;stroke:#ff7a9c;stroke-width:2}
+#board.win .heart{fill:#ff2f6d;animation:pu .8s ease-in-out infinite}
+#board .em{fill:#ffd23f}
+@keyframes pu{50%{transform:scale(1.18)}}
+#board .heart{transform-box:fill-box;transform-origin:center}
+.status{min-height:1.6em;color:#ffd23f;margin:.6rem 0}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+button{font:400 1rem Impact,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:#ffd23f;color:#1a0f00;border:0;padding:11px 18px;min-height:46px;cursor:pointer}
+#reset{background:#3a2229;color:#f4ecec}
+.ask{margin-top:1rem;color:#a8979b}.ask summary{cursor:pointer;padding:8px 0}
+.ask p{margin:.5rem 0;color:#f4ecec}
+.done{margin-top:1.5rem;padding:16px;border:2px solid #ffd23f}
+.done h2{margin:0 0 .5rem;color:#ffd23f}
+.done .big{font:italic 1.15rem/1.5 Georgia,serif}
+.player{background:#170d11;border-left:4px solid #ff2f6d;padding:12px 14px;margin:1rem 0}
+.player .t{margin:0;font:400 1.5rem Impact,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.player .s{margin:0 0 .6rem;color:#a8979b;font-size:.9rem}
+#vis{width:100%;height:90px;display:block;background:#0c0709;margin-bottom:8px}
+audio{width:100%}
+.done a#next{color:#1a0f00;background:#ffd23f;padding:12px 16px;display:inline-block;text-decoration:none;font:400 1rem Impact,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){#board.win .heart{animation:none}}
